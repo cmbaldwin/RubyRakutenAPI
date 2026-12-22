@@ -1,3 +1,8 @@
+---
+name: rms-docs-harvest
+description: Updates this gem's RMS WEB SERVICE endpoint notes and code from the login-gated merchant portal reference. Use when RMS adds or changes a field, error code or response version, when the gem needs an endpoint it does not wrap, or when a live response disagrees with docs/endpoints/ or the code.
+---
+
 # RMS docs harvest
 
 Keep this gem honest against the real RMS WEB SERVICE reference, which lives
@@ -26,10 +31,11 @@ behind a merchant-portal login and has no public URL or sandbox.
 2. Capture, in your own words: request fields (names, types, required,
    limits), response envelope, error/message codes, rate or batching limits,
    and any version note (RMS deprecates old `getOrder` versions over time).
-3. Refresh `docs/endpoints/<name>.md` to the canonical format: title line with
-   the Japanese operation name, `Endpoint:` line, parameter table
-   (Parameter | Japanese | Required | Type | Default | Description), code
-   tables, then a short `## Notes` section for limits and version gotchas.
+3. Refresh `docs/endpoints/<name>.md`, following the existing files: title line
+   with the Japanese operation name, `**Endpoint:**` line, request parameter
+   table (Parameter | Japanese | Required | Type | Description, plus Default
+   where one applies), response tables, samples and message codes. Put limits
+   and version gotchas under `## Constraints` or `## Important Notes`.
 4. If the capture changes behavior: update `lib/`, `Codes` tables if codes
    were added, and add a regression test. Literal codes must keep working
    where symbols do, so a brand-new RMS code is never blocked.
@@ -58,6 +64,6 @@ needs it — not before.
 
 - Paraphrase the reference; never paste RMS doc text, screenshots, or
   response dumps containing real shop data into this repo.
-- Example order numbers in docs/tests are synthetic (`123456-…`) by
-  convention. Keep them that way.
+- Example order numbers in docs/tests must be synthetic. Use the `123456-…`
+  prefix for new ones; some older examples use other prefixes.
 - No credentials, session cookies, shop URLs, or customer data. Ever.
